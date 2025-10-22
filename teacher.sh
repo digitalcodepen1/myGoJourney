@@ -1,11 +1,6 @@
-#!/bin/bash
-
-interview_file="$(find . -type f -path '*/mystery/interviews/*' -exec grep -Il -i 'L337.*9' {} + | head -n1)"
-
-export KEY_INTERVIEW="$(basename "$interview_file" | tr -dc '0-9')"
-
-echo "$KEY_INTERVIEW"
-
-cat "$interview_file"
-
+#!/usr/bin/env bash
+INTERVIEW="$(grep -h "SEE INTERVIEW" streets/* | grep -oE '[0-9]+')
+echo "$INTERVIEW"
+cat interviews/interview-"$INTERVIEW"
 echo "${MAIN_SUSPECT}"
+echo ""
