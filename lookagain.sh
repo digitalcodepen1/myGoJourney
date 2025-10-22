@@ -1,2 +1,2 @@
 #!/bin/bash
-find -name "*.sh" | sed 's|.sh||' | sed 's|.*/||'
+find -name "*.sh" | sed 's|\.sh||g' | sed 's|.*/||'
