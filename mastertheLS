@@ -1,0 +1,1 @@
+ls -utp1 | paste -s -d ','
