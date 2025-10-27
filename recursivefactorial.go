@@ -1,3 +1,4 @@
+package piscinego
 package piscine
 
 func RecursiveFactorial(nb int) int {
@@ -10,7 +11,7 @@ func RecursiveFactorial(nb int) int {
 
 	result := nb * RecursiveFactorial(nb-1)
 
-	// Optional overflow check (if it becomes negative)
+	// Optional overflow protection (int overflow causes negatives)
 	if result < 0 {
 		return 0
 	}
