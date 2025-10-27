@@ -10,7 +10,6 @@ func RecursiveFactorial(nb int) int {
 
 	result := nb * RecursiveFactorial(nb-1)
 
-	// Optional overflow protection (int overflow causes negatives)
 	if result < 0 {
 		return 0
 	}
