@@ -1,4 +1,3 @@
-package piscinego
 package piscine
 
 func RecursiveFactorial(nb int) int {
