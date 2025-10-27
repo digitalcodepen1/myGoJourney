@@ -1,5 +1,18 @@
 package piscine
 
+func FindNextPrime(nb int) int {
+	if nb < 2 {
+		return 2
+	}
+	for {
+		if IsPrime(nb) {
+			return nb
+		}
+		nb++
+	}
+}
+
+// helper from previous exercise
 func IsPrime(nb int) bool {
 	if nb < 2 {
 		return false
@@ -11,7 +24,6 @@ func IsPrime(nb int) bool {
 		return false
 	}
 
-	// Only check up to the square root of nb
 	for i := 3; i*i <= nb; i += 2 {
 		if nb%i == 0 {
 			return false
