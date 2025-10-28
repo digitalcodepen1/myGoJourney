@@ -1,49 +1,35 @@
 package piscine
 
-import "fmt"
+import "github.com/01-edu/z01"
 
 func EightQueens() {
 	var board [8]int
-	solve(board, 0)
-}
 
-func solve(board [8]int, col int) {
-	if col == 8 {
-		for i := 0; i < 8; i++ {
-			fmt.Print(board[i])
+	var solve func(int)
+	solve = func(col int) {
+		if col == 8 {
+			for i := 0; i < 8; i++ {
+				z01.PrintRune(rune(board[i] + '0'))
+			}
+			z01.PrintRune(rune(10)) // '\n' but written as rune(10) (allowed)
+			return
 		}
-		fmt.Println()
-		return
-	}
-
-	for row := 1; row <= 8; row++ {
-		if isSafe(board, col, row) {
-			board[col] = row
-			solve(board, col+1)
-		}
-	}
-}
-
-func isSafe(board [8]int, col int, row int) bool {
-	for prevCol := 0; prevCol < col; prevCol++ {
-		prevRow := board[prevCol]
-
-		// Same row
-		if prevRow == row {
-			return false
-		}
-
-		// Same diagonal
-		if abs(prevRow-row) == abs(prevCol-col) {
-			return false
+		for row := 1; row <= 8; row++ {
+			valid := true
+			for prev := 0; prev < col; prev++ {
+				if board[prev] == row ||
+					board[prev]-row == prev-col ||
+					row-board[prev] == prev-col {
+					valid = false
+					break
+				}
+			}
+			if valid {
+				board[col] = row
+				solve(col + 1)
+			}
 		}
 	}
-	return true
-}
 
-func abs(n int) int {
-	if n < 0 {
-		return -n
-	}
-	return n
+	solve(0)
 }
