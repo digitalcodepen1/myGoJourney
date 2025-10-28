@@ -4,7 +4,11 @@ func Index(s string, toFind string) int {
 	lenS := len(s)
 	lenF := len(toFind)
 
-	if lenF == 0 || lenF > lenS {
+	if lenF == 0 {
+		return 0
+	}
+
+	if lenF > lenS {
 		return -1
 	}
 
