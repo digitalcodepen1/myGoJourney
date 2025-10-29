@@ -11,28 +11,16 @@ func PrintNbrBase(nbr int, base string) {
 
 	if nbr < 0 {
 		z01.PrintRune('-')
-		printNbrBaseMinInt(nbr, base)
+		printNbrBaseRecursive(-int64(nbr), base)
 	} else {
-		printNbrBasePositive(int64(nbr), base)
+		printNbrBaseRecursive(int64(nbr), base)
 	}
 }
 
-func printNbrBaseMinInt(nbr int, base string) {
-	baseLen := int64(len(base))
-	n := int64(nbr)
-
-	if n <= -baseLen {
-		printNbrBaseMinInt(int(-(-n / baseLen)), base)
-	}
-
-	index := -n % baseLen
-	z01.PrintRune(rune(base[index]))
-}
-
-func printNbrBasePositive(n int64, base string) {
+func printNbrBaseRecursive(n int64, base string) {
 	baseLen := int64(len(base))
 	if n >= baseLen {
-		printNbrBasePositive(n/baseLen, base)
+		printNbrBaseRecursive(n/baseLen, base)
 	}
 	z01.PrintRune(rune(base[n%baseLen]))
 }
