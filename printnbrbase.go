@@ -11,25 +11,34 @@ func PrintNbrBase(nbr int, base string) {
 
 	if nbr < 0 {
 		z01.PrintRune('-')
-		printNbrBaseRecursive(-int64(nbr), base)
+		printNegative(nbr, base)
 	} else {
-		printNbrBaseRecursive(int64(nbr), base)
+		printPositive(nbr, base)
 	}
 }
 
-func printNbrBaseRecursive(n int64, base string) {
-	baseLen := int64(len(base))
-	if n >= baseLen {
-		printNbrBaseRecursive(n/baseLen, base)
+func printNegative(n int, base string) {
+	baseLen := len(base)
+	if n/baseLen != 0 {
+		printNegative(n/baseLen, base)
+	}
+	index := -(n % baseLen)
+	z01.PrintRune(rune(base[index]))
+}
+
+func printPositive(n int, base string) {
+	baseLen := len(base)
+	if n/baseLen != 0 {
+		printPositive(n/baseLen, base)
 	}
 	z01.PrintRune(rune(base[n%baseLen]))
 }
 
+// Checks if base is valid
 func isValidBase(base string) bool {
 	if len(base) < 2 {
 		return false
 	}
-
 	for i, r1 := range base {
 		if r1 == '+' || r1 == '-' {
 			return false
