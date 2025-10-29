@@ -47,7 +47,6 @@ func isValidBase(base string) bool {
 	return true
 }
 
-// --- Recursive helper function to print number ---
 func printNbrBasePositive(n int, base string) {
 	baseLen := len(base)
 	if n >= baseLen {
