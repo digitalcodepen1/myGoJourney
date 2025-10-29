@@ -1,6 +1,6 @@
 package piscine
 
-func join(strs []string, sep string) string {
+func Join(strs []string, sep string) string {
 	result := ""
 
 	for i, s := range strs {
@@ -10,4 +10,5 @@ func join(strs []string, sep string) string {
 		}
 	}
 	return result
+
 }
