@@ -9,24 +9,25 @@ func PrintNbrBase(nbr int, base string) {
 		return
 	}
 
-	baseLen := len(base)
-	if baseLen < 2 {
-		z01.PrintRune('N')
-		z01.PrintRune('V')
-		return
-	}
-
 	if nbr < 0 {
 		z01.PrintRune('-')
-		if nbr == -2147483648 {
-			printNbrBasePositive(-(nbr / baseLen), base)
-			z01.PrintRune(rune(base[-(nbr % baseLen)]))
-			return
-		}
-		nbr = -nbr
+		n := int64(nbr) * -1
+		printNbrBasePositive64(n, base)
+	} else {
+		printNbrBasePositive(int64(nbr), base)
 	}
+}
 
-	printNbrBasePositive(nbr, base)
+func printNbrBasePositive64(n int64, base string) {
+	baseLen := int64(len(base))
+	if n >= baseLen {
+		printNbrBasePositive64(n/baseLen, base)
+	}
+	z01.PrintRune(rune(base[n%baseLen]))
+}
+
+func printNbrBasePositive(n int64, base string) {
+	printNbrBasePositive64(n, base)
 }
 
 func isValidBase(base string) bool {
@@ -45,12 +46,4 @@ func isValidBase(base string) bool {
 		}
 	}
 	return true
-}
-
-func printNbrBasePositive(n int, base string) {
-	baseLen := len(base)
-	if n >= baseLen {
-		printNbrBasePositive(n/baseLen, base)
-	}
-	z01.PrintRune(rune(base[n%baseLen]))
 }
