@@ -15,6 +15,7 @@ func AtoiBase(s string, base string) int {
 		}
 		result = result*baseLen + index
 	}
+	return result
 }
 
 func indexInBase(r rune, base string) int {
