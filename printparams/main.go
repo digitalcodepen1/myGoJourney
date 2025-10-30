@@ -13,6 +13,5 @@ func main() {
 		for _, word := rang word {
 			z01.PrintRune(r)
 		}
-		z01.PrintRune('\n')
 	}
 }
