@@ -13,7 +13,7 @@ func main() {
 	}
 
 	upper := false
-	if args[0] == "--upper" {
+	if len(args) > 0 && args[0] == "--upper" {
 		upper = true
 		args = args[1:]
 	}
@@ -41,4 +41,6 @@ func main() {
 		}
 		z01.PrintRune(letter)
 	}
+
+	z01.PrintRune('\n')
 }
