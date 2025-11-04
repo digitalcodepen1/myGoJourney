@@ -1,8 +1,18 @@
 package main
 
 import (
-	"github.com/01-edu/z01"
 	"os"
+
+	"github.com/01-edu/z01"
+)
+
+type boolean bool
+
+const (
+	yes     = true
+	no      = false
+	EvenMsg = "I have an even number of arguments"
+	OddMsg  = "I have an odd number of arguments"
 )
 
 func printStr(s string) {
@@ -12,17 +22,24 @@ func printStr(s string) {
 	z01.PrintRune('\n')
 }
 
-func isEven(nbr int) bool {
-	return nbr%2 == 0
+func even(nbr int) int {
+	if nbr%2 == 0 {
+		return 1
+	}
+	return 0
+}
+
+func isEven(nbr int) boolean {
+	if even(nbr) == 1 {
+		return yes
+	}
+	return no
 }
 
 func main() {
 	lengthOfArg := len(os.Args) - 1
 
-	const EvenMsg = "I have an even number of arguments"
-	const OddMsg = "I have an odd number of arguments"
-
-	if isEven(lengthOfArg) {
+	if isEven(lengthOfArg) == yes {
 		printStr(EvenMsg)
 	} else {
 		printStr(OddMsg)
