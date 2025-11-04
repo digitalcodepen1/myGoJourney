@@ -23,5 +23,4 @@ func main() {
 	z01.PrintRune('0' + 2)
 	z01.PrintRune('0' + 1)
 	z01.PrintRune('\n')
-	
 }
