@@ -18,17 +18,19 @@ func main() {
 
 	d0 := '0'
 
-	output := "x = 42, y = 21\n"
-
-	for _, r := range output {
-		if r == '4' {
-			z01.PrintRune(d0 + 4)
-		} else if r == '2' {
-			z01.PrintRune(d0 + 2)
-		} else if r == '1' {
-			z01.PrintRune(d0 + 1)
-		} else {
-			z01.PrintRune(r)
-		}
+	for _, r := range []rune{'x', ' ', '=', ' '} {
+		z01.PrintRune(r)
 	}
+
+	z01.PrintRune(d0 + 4)
+	z01.PrintRune(d0 + 2)
+
+	for _, r := range []rune{',', ' ', 'y', ' ', '=', ' '} {
+		z01.PrintRune(r)
+	}
+
+	z01.PrintRune(d0 + 2)
+	z01.PrintRune(d0 + 1)
+
+	z01.PrintRune('\n')
 }
