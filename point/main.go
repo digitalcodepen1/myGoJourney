@@ -12,25 +12,25 @@ func setPoint(ptr *point) {
 	ptr.y = 21
 }
 
-func printNumber(n int) {
-	d0 := '0'
-	z01.PrintRune(d0 + rune(n/10))
-	z01.PrintRune(d0 + rune(n%10))
-}
-
 func main() {
 	points := &point{}
 	setPoint(points)
 
-	for _, r := range []rune{'x', ' ', '=', ' '} {
-		z01.PrintRune(r)
-	}
-	printNumber(points.x)
+	d0 := '0'
 
-	for _, r := range []rune{',', ' ', 'y', ' ', '=', ' '} {
+	for _, r := range "x = " {
 		z01.PrintRune(r)
 	}
-	printNumber(points.y)
+
+	z01.PrintRune(d0 + 4)
+	z01.PrintRune(d0 + 2)
+
+	for _, r := range ", y = " {
+		z01.PrintRune(r)
+	}
+
+	z01.PrintRune(d0 + 2)
+	z01.PrintRune(d0 + 1)
 
 	z01.PrintRune('\n')
 }
