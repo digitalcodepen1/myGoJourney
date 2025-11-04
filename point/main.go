@@ -8,8 +8,8 @@ type point struct {
 }
 
 func setPoint(ptr *point) {
-	ptr.x = 40 + 2 // 42
-	ptr.y = 20 + 1 // 21
+	ptr.x = 40 + 2
+	ptr.y = 20 + 1
 }
 
 func main() {
