@@ -8,16 +8,13 @@ type point struct {
 }
 
 func setPoint(ptr *point) {
-	ptr.x = 40 + 2
+	ptr.x = 40 + 2 
 	ptr.y = 20 + 1
 }
 
 func main() {
 	points := &point{}
-	setPoint(points)
 
-	z01.PrintRune('0' + 4)
-	z01.PrintRune('0' + 2)
-	z01.PrintRune('0' + 2)
-	z01.PrintRune('0' + 1)
+	setPoint(points)
+	
 }
