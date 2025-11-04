@@ -5,15 +5,6 @@ import (
 	"os"
 )
 
-type boolean bool
-
-const (
-	yes     = true
-	no      = false
-	EvenMsg = "I have an even number of arguments"
-	OddMsg  = "I have an odd number of arguments"
-)
-
 func printStr(s string) {
 	for _, r := range s {
 		z01.PrintRune(r)
@@ -21,25 +12,17 @@ func printStr(s string) {
 	z01.PrintRune('\n')
 }
 
-func even(nbr int) int {
-	if nbr%2 == 0 {
-		return 1
-	}
-	return 0
-}
-
-func isEven(nbr int) boolean {
-	if even(nbr) == 1 {
-		return yes
-	} else {
-		return no
-	}
+func isEven(nbr int) bool {
+	return nbr%2 == 0
 }
 
 func main() {
 	lengthOfArg := len(os.Args) - 1
 
-	if isEven(lengthOfArg) == yes {
+	const EvenMsg = "I have an even number of arguments"
+	const OddMsg = "I have an odd number of arguments"
+
+	if isEven(lengthOfArg) {
 		printStr(EvenMsg)
 	} else {
 		printStr(OddMsg)
