@@ -12,28 +12,25 @@ func setPoint(ptr *point) {
 	ptr.y = 21
 }
 
+func printNumber(n int) {
+	d0 := '0'
+	z01.PrintRune(d0 + rune(n/10))
+	z01.PrintRune(d0 + rune(n%10))
+}
+
 func main() {
 	points := &point{}
 	setPoint(points)
 
-	msg := []rune{'x', ' ', '=', ' '}
-	for _, r := range msg {
+	for _, r := range []rune{'x', ' ', '=', ' '} {
 		z01.PrintRune(r)
 	}
+	printNumber(points.x)
 
-	// print 42 without using digit literals
-	d0 := '0'
-	z01.PrintRune(d0 + 4)
-	z01.PrintRune(d0 + 2)
+	for _, r := range []rune{',', ' ', 'y', ' ', '=', ' '} {
+		z01.PrintRune(r)
+	}
+	printNumber(points.y)
 
-	z01.PrintRune(',')
-	z01.PrintRune(' ')
-	z01.PrintRune('y')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-
-	z01.PrintRune(d0 + 2)
-	z01.PrintRune(d0 + 1)
 	z01.PrintRune('\n')
 }
