@@ -33,6 +33,7 @@ func main() {
 	multiple := len(files) > 1
 
 	for i, file := range files {
+		if multiple {
 			if i > 0 {
 				fmt.Println()
 			}
