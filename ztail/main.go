@@ -8,29 +8,29 @@ import (
 func main() {
 	if len(os.Args) < 3 {
 		fmt.Fprintf(os.Stderr, "Usage: %s -c N file...\n", os.Args[0])
-		os.Exit(1)
+		return
 	}
 
 	if os.Args[1] != "-c" {
 		fmt.Fprintf(os.Stderr, "Error: only -c option is supported\n")
-		os.Exit(1)
+		return
 	}
 
 	var n int
 	_, err := fmt.Sscanf(os.Args[2], "%d", &n)
 	if err != nil || n < 0 {
 		fmt.Fprintf(os.Stderr, "Error: invalid byte count\n")
-		os.Exit(1)
+		return
 	}
 
 	files := os.Args[3:]
 	if len(files) == 0 {
 		fmt.Fprintf(os.Stderr, "Error: no input files\n")
-		os.Exit(1)
+		return
 	}
 
-	exitCode := 0
 	multiple := len(files) > 1
+	exitCode := 0
 
 	for i, file := range files {
 		if multiple {
@@ -53,5 +53,7 @@ func main() {
 		fmt.Print(string(data))
 	}
 
-	os.Exit(exitCode)
+	if exitCode != 0 {
+		panic(exitCode)
+	}
 }
