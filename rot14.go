@@ -1,7 +1,7 @@
 package piscine
 
 func Rot14(s string) string {
-	var result strings.builder
+	var result string.builder
 	for _, r := range s {
 		if 'a' <= r && r <= 'z' {
 			result.WriteRune('a' + (r-'a'+14)%26)
