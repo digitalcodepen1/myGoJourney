@@ -7,7 +7,6 @@ func Abort(a, b, c, d, e int) int {
 		for e := 0; e < len(nbers)-d-1; e++ {
 			if nbers[e] > nbers[e-1] {
 				nbers[e], nbers[e+1] = nbers[e+1], num[e]
-
 			}
 		}
 	}
