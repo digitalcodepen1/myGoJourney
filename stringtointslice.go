@@ -5,5 +5,3 @@ func StringToIntSlice(str string) []int {
 	for _, r := range str {
 		result = append(result, int(r))
 	}
-	return result
-}
