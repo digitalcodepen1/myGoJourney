@@ -2,13 +2,13 @@ package piscine
 
 func Rot14(s string) string {
 	var result strings.builder
-	for _, r := range s {
-		if 'a' <= r && r <= 'z' {
-			result.WriteRune('a' +(r-'a'+14)%26)
-		} else if 'A' <= r && r <= 'Z' {
-			result.WriteRune('A' + (r-'A'+14)%26)
+	for _, c := range s {
+		if 'a' <= c && c <= 'z' {
+			result.WriteRune('a' +(c-'a'+14)%26)
+		} else if 'A' <= c && c <= 'Z' {
+			result.WriteRune('A' + (c-'A'+14)%26)
 		} else {
-			result.WriteRune(rh)
+			result.WriteRune(c)
 		}
 	}
 	return result.string()
