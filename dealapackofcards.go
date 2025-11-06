@@ -2,12 +2,12 @@ package piscine
 
 import "fmt"
 
-func DealAPackOfCard(deck []int) {
-	for a := 0; a < 4; a++ {
-		fmt.Printf("Player %d: ", a+1)
-		for b := 0; b < 3; b++ {
-			card := deck[a*3+b]
-			if b < 2 {
+func DealAPackOfCards(deck []int) {
+	for i := 0; i < 4; i++ {
+		fmt.Printf("Player %d: ", i+1)
+		for j := 0; j < 3; j++ {
+			card := deck[i*3+j]
+			if j < 2 {
 				fmt.Printf("%d, ", card)
 			} else {
 				fmt.Printf("%d", card)
