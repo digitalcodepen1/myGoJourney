@@ -1,12 +1,12 @@
 package piscine
 
 func Abort(a, b, c, d, e int) int {
-	nums = []int{a, b, c, d, e}
+	nbers := []int{a, b, c, d, e}
 
-	for d := 0; d < len(nums)-1; d++ {
-		for e := 0; e < len(nums)-d-1; e++ {
-			if nums[e] > nums[e+1] {
-				nums[e], nums[e+1] = nums[e+1], nbers[e]
+	for d := 0; d < len(nbers)-1; d++ {
+		for e := 0; e < len(nbers)-d-1; e++ {
+			if nbers[e] > nbers[e+1] {
+				nbers[e], nbers[e+1] = nbers[e+1], nbers[e]
 			}
 		}
 	}
