@@ -4,7 +4,7 @@ func LoafOfBread(str string) string {
 	t := []rune(str)
 	q := []rune{}
 	if len(t) < 5 {
-		return "Invalid Output\n"
+		return "\n"
 	}
 	var stp bool
 	count := 0
