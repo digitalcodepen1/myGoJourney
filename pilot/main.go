@@ -3,10 +3,10 @@ package main
 import "fmt"
 
 type Pilot struct {
-	Name    string
-	Life    float32
-	Age     int
-	Aircaft int
+	Name     string
+	Life     float32
+	Age      int
+	Aircraft int
 }
 
 const Aircraft1 = 1
