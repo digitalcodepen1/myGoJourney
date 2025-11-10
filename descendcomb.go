@@ -7,7 +7,7 @@ func DescendComb() {
 		for j := '9'; j >= '0'; j-- {
 			for x := '9'; x >= '0'; x-- {
 				for y := '9'; y >= '0'; y-- {
-					o1 := int(j) * 1 // we don't need to add '0' for complete conversion to a number cuz the comparison stay true
+					o1 := int(j) * 1
 					o2 := int(y) * 1
 					t1 := int(i) * 10
 					t2 := int(x) * 10
