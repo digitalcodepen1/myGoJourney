@@ -1,4 +1,4 @@
-package main
+package piscine
 
 import "github.com/01-edu/z01"
 
@@ -32,8 +32,4 @@ func DescendComb() {
 
 func printz01(r rune) {
 	z01.PrintRune(r)
-}
-
-func main() {
-	DescendComb()
 }
