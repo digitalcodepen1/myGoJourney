@@ -29,7 +29,6 @@ func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 	if data < parent.Data {
 		parent.Left = newNode
 	} else {
-
 		parent.Right = newNode
 	}
 	return root
