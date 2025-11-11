@@ -11,19 +11,26 @@ func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 	}
 
 	current := root
-	for {
+	var parent *TreeNode
+	for current != nil {
+		parent = current
+
 		if data < current.Data {
-			if current.Left == nil {
-				current.Left = &TreeNode{Data: data, Parent: current}
-				return current.Left
-			}
 			current = current.Left
-		} else {
-			if current.Right == nil {
-				current.Right = &TreeNode{Data: data, Parent: current}
-				return current.Right
-			}
+		} else if data > current.Data {
 			current = current.Right
+		} else {
+			return root
 		}
 	}
+
+	newNode := &TreeNode{Data: data, Parent: parent}
+
+	if data < parent.Data {
+		parent.Left = newNode
+	} else {
+
+		parent.Right = newNode
+	}
+	return root
 }
