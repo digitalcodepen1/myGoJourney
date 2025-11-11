@@ -12,5 +12,5 @@ func ListReverse(l *List) {
 		current = next
 	}
 
-	l.Head = prev // The last non-nil node becomes the new head
+	l.Head = prev
 }
