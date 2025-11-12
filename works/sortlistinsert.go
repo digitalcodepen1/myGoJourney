@@ -1,68 +1,22 @@
 package piscine
 
-type TreeNode struct {
-	Left   *TreeNode
-	Data   string
-	Right  *TreeNode
-	Parent *TreeNode
-}
+func SortListInsert(l *NodeI, data_ref int) *NodeI {
+	newNode := &NodeI{Data: data_ref}
 
-func BTreeInsertData(root *TreeNode, data string) *TreeNode {
-	if root == nil {
-		return &TreeNode{Data: data}
+	if l == nil || data_ref <= l.Data {
+		newNode.Next = l
+		return newNode
 	}
 
-	current := root
-	var parent *TreeNode
+	current := l
 
-	for current != nil {
-		parent = current
-		if data < current.Data {
-			current = current.Left
-		} else if data > current.Data {
-			current = current.Right
-		} else {
-			current = current.Right
-		}
+	for current.Next != nil && current.Next.Data < data_ref {
+		current = current.Next
 	}
 
-	newNode := &TreeNode{Data: data, Parent: parent}
+	newNode.Next = current.Next
 
-	if data < parent.Data {
-		parent.Left = newNode
-	} else {
-		parent.Right = newNode
-	}
+	current.Next = newNode
 
-	return root
-}
-
-func BTreeIsBinary(root *TreeNode) bool {
-	var isBinaryUtil func(node *TreeNode, min *string, max *string) bool
-
-	isBinaryUtil = func(node *TreeNode, min *string, max *string) bool {
-		if node == nil {
-			return true
-		}
-
-		if max != nil && node.Data >= *max {
-			return false
-		}
-
-		if min != nil && node.Data <= *min {
-			return false
-		}
-
-		if !isBinaryUtil(node.Left, min, &node.Data) {
-			return false
-		}
-
-		if !isBinaryUtil(node.Right, &node.Data, max) {
-			return false
-		}
-
-		return true
-	}
-
-	return isBinaryUtil(root, nil, nil)
+	return l
 }
