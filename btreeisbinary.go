@@ -1,5 +1,11 @@
 package piscine
 
+type TreeNode struct {
+	Left  *TreeNode
+	Data  string
+	Right *TreeNode
+}
+
 func BTreeIsBinary(root *TreeNode) bool {
 	var isBinaryUtil func(node *TreeNode, min *string, max *string) bool
 
