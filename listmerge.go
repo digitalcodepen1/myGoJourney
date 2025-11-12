@@ -1,5 +1,15 @@
 package piscine
 
+type NodeL struct {
+	Data interface{}
+	Next *NodeL
+}
+
+type List struct {
+	Head *NodeL
+	Tail *NodeL
+}
+
 func ListMerge(l1 *List, l2 *List) {
 	if l2 == nil || l2.Head == nil {
 		return
