@@ -7,22 +7,60 @@ type TreeNode struct {
 	Parent *TreeNode
 }
 
-func BTreeApplyByLevel(root *TreeNode, f func(...interface{}) (int, error)) {
+func BTreeInsertData(root *TreeNode, data string) *TreeNode {
 	if root == nil {
-		return
+		return &TreeNode{Data: data}
 	}
 
-	queue := []*TreeNode{root}
+	current := root
+	var parent *TreeNode
 
-	for len(queue) > 0 {
-		current := queue[0]
-		queue = queue[1:]
-		f(current.Data)
-		if current.Left != nil {
-			queue = append(queue, current.Left)
-		}
-		if current.Right != nil {
-			queue = append(queue, current.Right)
+	for current != nil {
+		parent = current
+		if data < current.Data {
+			current = current.Left
+		} else {
+			current = current.Right
 		}
 	}
+
+	newNode := &TreeNode{Data: data, Parent: parent}
+
+	if data < parent.Data {
+		parent.Left = newNode
+	} else {
+		parent.Right = newNode
+	}
+
+	return root
+}
+
+func BTreeIsBinary(root *TreeNode) bool {
+	var isBinaryUtil func(node *TreeNode, min *string, max *string) bool
+
+	isBinaryUtil = func(node *TreeNode, min *string, max *string) bool {
+		if node == nil {
+			return true
+		}
+
+		if max != nil && node.Data >= *max {
+			return false
+		}
+
+		if min != nil && node.Data <= *min {
+			return false
+		}
+
+		if !isBinaryUtil(node.Left, min, &node.Data) {
+			return false
+		}
+
+		if !isBinaryUtil(node.Right, &node.Data, max) {
+			return false
+		}
+
+		return true
+	}
+
+	return isBinaryUtil(root, nil, nil)
 }
